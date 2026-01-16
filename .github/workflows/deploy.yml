@@ -1,0 +1,23 @@
+name: Deploy App to EC2
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v3
+
+    - name: Deploy to EC2 via SCP
+      uses: appleboy/scp-action@v0.1.4
+      with:
+        host: ${{ secrets.EC2_IP }}
+        username: Administrator
+        key: ${{ secrets.EC2_KEY }}
+        source: "index.html"
+        target: "C:/inetpub/wwwroot"
